@@ -1,0 +1,29 @@
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: serv-vuelos
+          uri: lb://servicio-vuelos
+          predicates:
+          - path=/svuelos/**
+          filters:
+          - RewritePath=/svuelos/*, / # esto quita un svuelos que se pasa al eureka
+        
+        - id: serv-hoteles
+          uri: lb://servicio-hoteles
+          predicates:
+            - Path=/shoteles/**
+          filters:
+            - RewritePath=/shoteles/*, /
+        
+        - id: serv-reservas
+          uri: lb://servicio-reservas
+          predicates:
+            - Path=/sreservas/**
+          filters:
+            - RewritePath=/sreservas/*, /
+            
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://admin:admin@localhost:8761/eureka
