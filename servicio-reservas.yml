@@ -1,7 +1,7 @@
 spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/viajes
+    url: jdbc:mysql://192.168.1.45:3306/viajes
     username: txase
     password: XXX
   jpa:
@@ -14,4 +14,4 @@ server:
 eureka:
   client:
     service-url:
-      defaultZone: http://admin:admin@localhost:8761/eureka
+      defaultZone: http://admin:admin@192.168.1.45:8761/eureka
